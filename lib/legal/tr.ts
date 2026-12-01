@@ -3,7 +3,7 @@ import type { LegalCtx, LegalDocs } from "./types";
 /* Turkish translation of de.ts, for information; the German text is
  * binding (DECISIONS #68). Keep both in step. */
 
-const UPDATED = "30 Ekim 2026";
+const UPDATED = "1 Aralık 2026";
 
 export function docsTr(c: LegalCtx): LegalDocs {
   const seller = `${c.company}, ${c.address}`;
@@ -62,7 +62,7 @@ export function docsTr(c: LegalCtx): LegalDocs {
             "Erişim sınırlama: Kötüye kullanımı önlemek için IP adresi başına istekleri sayarız (örneğin yüklemede, iletişim formunda ve PIN girişinde). Bunun için IP adresi Upstash'te en fazla bir saat tutulur ve sonra otomatik olarak silinir. Hukuki dayanak: GDPR m. 6/1-f.",
             "İletişim formu: adınızı, e-posta adresinizi ve mesajınızı yalnızca size cevap vermek için kullanır, konu kapandığında, en geç 12 ay sonra sileriz. Bot kontrolü Cloudflare Turnstile ile yapılır. Hukuki dayanak: GDPR m. 6/1-b ve f.",
             `Cayma işlevi (${c.withdrawUrl}): adınızı, sipariş numarasını ve e-posta adresinizi caymayı siparişle eşleştirmek, alındığını teyit etmek ve işlemek için kullanırız. Hukuki dayanak: yasal yükümlülük (GDPR m. 6/1-c, BGB § 356a). Bu bilgileri sözleşmeden doğan talepler ileri sürülebildiği sürece, en fazla üç yıl kanıt olarak saklarız.`,
-            "Analiz ve hata izleme: Şu anda hiçbir analiz veya hata izleme hizmeti kullanmıyoruz. İleride PostHog (AB bulutu, çerezsiz) ya da Sentry kullanırsak bu metni önceden güncelleriz.",
+            "Diğer analiz ve hata izleme: Yukarıda anlatılan ziyaret istatistikleri dışında hiçbir analiz veya hata izleme hizmeti kullanmıyoruz. İleride böyle bir hizmet eklersek (örneğin Sentry) bu metni önceden güncelleriz.",
             "Yazı tipleri kendi sunucumuzdan yüklenir; Google Fonts'a veri aktarılmaz.",
           ],
         },

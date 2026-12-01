@@ -7,7 +7,7 @@ import type { LegalCtx, LegalDocs } from "./types";
  * launch. Change them together with the code.
  */
 
-const UPDATED = "30. Oktober 2026";
+const UPDATED = "1. Dezember 2026";
 
 export function docsDe(c: LegalCtx): LegalDocs {
   const seller = `${c.company}, ${c.address}`;
@@ -66,7 +66,7 @@ export function docsDe(c: LegalCtx): LegalDocs {
             "Begrenzung von Zugriffen: Um Missbrauch zu verhindern, zählen wir Anfragen pro IP-Adresse (zum Beispiel beim Hochladen, beim Kontaktformular und bei der PIN-Eingabe). Dafür wird die IP-Adresse bei Upstash höchstens eine Stunde gespeichert und dann automatisch gelöscht. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.",
             "Kontaktformular: Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht nutzen wir nur, um Ihnen zu antworten, und löschen sie, wenn die Sache erledigt ist, spätestens nach 12 Monaten. Die Bot-Prüfung erfolgt mit Cloudflare Turnstile. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO.",
             `Widerrufsfunktion (${c.withdrawUrl}): Ihren Namen, die Bestellnummer und Ihre E-Mail-Adresse nutzen wir, um den Widerruf zuzuordnen, Ihnen den Eingang zu bestätigen und ihn abzuwickeln. Rechtsgrundlage: rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO, § 356a BGB). Wir bewahren die Angaben als Nachweis auf, solange Ansprüche aus dem Vertrag geltend gemacht werden können, höchstens drei Jahre.`,
-            "Produktanalyse und Fehlerüberwachung: Derzeit setzen wir keine Analyse- oder Fehlerüberwachungsdienste ein. Sollten wir künftig PostHog (EU Cloud, ohne Cookies) oder Sentry nutzen, ergänzen wir diese Erklärung vorher.",
+            "Weitere Analyse und Fehlerüberwachung: Außer der oben beschriebenen Besuchsstatistik setzen wir keine Analyse- oder Fehlerüberwachungsdienste ein. Sollten wir künftig einen solchen Dienst nutzen (zum Beispiel Sentry), ergänzen wir diese Erklärung vorher.",
             "Schriftarten werden von unserem eigenen Server geladen; es werden keine Daten an Google Fonts übertragen.",
           ],
         },
