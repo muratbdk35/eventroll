@@ -36,7 +36,8 @@ export async function rateLimit(
       rl = new Ratelimit({
         redis,
         limiter: Ratelimit.fixedWindow(limit, window),
-        prefix: `rl:${name}`,
+        // Own prefix: the Redis database is shared with another project.
+        prefix: `eventroll:rl:${name}`,
       });
       limiters.set(id, rl);
     }

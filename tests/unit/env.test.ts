@@ -62,3 +62,27 @@ describe("parseEnv", () => {
     ).toThrow(/pglite is dev-only/);
   });
 });
+
+describe("parseEnv Upstash variables", () => {
+  it("prefers the Vercel integration's KV_REST_API_* names", async () => {
+    const parseEnv = await loadParse();
+    const env = parseEnv({
+      ...base,
+      UPSTASH_REDIS_REST_URL: "https://old.upstash.io",
+      UPSTASH_REDIS_REST_TOKEN: "old",
+      KV_REST_API_URL: "https://new.upstash.io",
+      KV_REST_API_TOKEN: "new",
+    });
+    expect(env.UPSTASH_REDIS_REST_URL).toBe("https://new.upstash.io");
+    expect(env.UPSTASH_REDIS_REST_TOKEN).toBe("new");
+  });
+  it("falls back to UPSTASH_REDIS_REST_*", async () => {
+    const parseEnv = await loadParse();
+    const env = parseEnv({
+      ...base,
+      UPSTASH_REDIS_REST_URL: "https://old.upstash.io",
+      UPSTASH_REDIS_REST_TOKEN: "old",
+    });
+    expect(env.UPSTASH_REDIS_REST_URL).toBe("https://old.upstash.io");
+  });
+});

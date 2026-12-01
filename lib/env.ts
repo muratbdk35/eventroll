@@ -117,6 +117,15 @@ const requiredInProduction = [
 export type Env = z.infer<typeof schema>;
 
 export function parseEnv(source: Record<string, string | undefined>): Env {
+  // Upstash connected through the Vercel integration names its variables
+  // KV_REST_API_*; they win over hand-entered UPSTASH_REDIS_REST_* values.
+  source = {
+    ...source,
+    UPSTASH_REDIS_REST_URL:
+      source.KV_REST_API_URL || source.UPSTASH_REDIS_REST_URL,
+    UPSTASH_REDIS_REST_TOKEN:
+      source.KV_REST_API_TOKEN || source.UPSTASH_REDIS_REST_TOKEN,
+  };
   const result = schema
     .superRefine((env, ctx) => {
       if (env.VERCEL_ENV !== "production") return;
